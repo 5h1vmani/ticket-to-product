@@ -1,7 +1,9 @@
-## My plan
+## What I agreed to build
 
-## What I changed
+## Assumptions I corrected
 
-## What I got wrong
+## How I know it works
 
 ## What I still do not understand
+
+## Rule or check I added, or why none

@@ -39,9 +39,10 @@ def course_steps(root: Path) -> list[tuple[str, Path, Path]]:
         for ticket in re.findall(r"^## Ticket (\d+\.\d+):", text, flags=re.MULTILINE):
             note = progress / f"{ticket.replace('.', '-')}.md"
             steps.append((f"Ticket {ticket}", note, progress / "TEMPLATE.md"))
-        number = level.name.split("-")[0]
-        show = progress / f"show-{number}.md"
-        steps.append((f"Show {number}", show, progress / "SHOW-TEMPLATE.md"))
+        if re.search(r"^## Show$", text, flags=re.MULTILINE):
+            number = level.name.split("-")[0]
+            show = progress / f"show-{number}.md"
+            steps.append((f"Show {number}", show, progress / "SHOW-TEMPLATE.md"))
     return steps
 
 
@@ -60,11 +61,11 @@ def inspect(root: Path) -> tuple[str | None, list[str]]:
             if words > WORD_LIMIT:
                 problems.append(f"{name} has {words} words. The limit is {WORD_LIMIT}.")
             empty = missing_parts(note, template)
-            decision = sections(text).get("Mentor decision", "")
+            result = sections(text).get("Result", "")
             if empty:
                 gap = "these parts are empty: " + ", ".join(empty)
-            elif name.startswith("Show") and not decision.lower().startswith("passed"):
-                gap = "the mentor has not passed it"
+            elif name.startswith("Show") and not result.lower().startswith("passed"):
+                gap = "the result is not Passed"
             else:
                 continue
         current = current or f"{name} ({gap})"

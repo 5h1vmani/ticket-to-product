@@ -1,64 +1,74 @@
 # Level 6: Direct
 
-Agents write the code. You are responsible for the result.
+You direct several agents, and you are responsible for the combined result.
 
-**What the AI may do:** Agents in new sessions may build anything that you brief them to build.
-You do not fix their code by hand. You improve the brief, or you send the work back. The
-teacher does not improve your brief before you use it.
+## What you need to know
 
-**Communication skill:** Write a brief that a stranger could follow.
+- A brief must work for a reader who has seen nothing else. Another agent does not know what you
+  discussed before.
+- Two agents help only when their work is independent. If they need the same file, use one agent.
+- Agree the contract first. A contract says exactly what one part sends and what the other returns.
+- Give each agent its own copy of the code. Git can do this with a worktree, which is a second
+  folder for the same repo.
+- Use a strong model for judgment, and a cheaper model for simple work. Measure before you decide
+  what is simple.
+- Your own time is part of the cost.
 
-## Ticket 6.1: Brief one agent
+## Ticket 6.1: Write a brief that works alone
 
 The feature is a history page. It shows every past loan of one item, with the newest first.
 
 Acceptance criteria:
 
 - Your brief is at most 250 words. It holds the goal, the limits, the criteria, and the checks.
-- An agent in a new session builds from the brief alone. You do not add anything in the chat.
-- You compare the result with each criterion before you read the agent's own summary.
-- You change the brief and run it again in a new session. You write what improved.
+- An agent in a new session builds from the brief alone. You add nothing in the chat.
+- You check the result before you read the agent's own summary. Then you compare the two.
+- You improve the brief and run it again in a new session. You write what improved.
+- You save the general part as a template that you can use again.
 
 Questions:
 
 1. What did the agent guess, because your brief did not say it?
 2. What did the agent claim that was not true?
-3. Which sentence in the brief had the most effect?
+3. Which part of the brief belongs in your harness instead?
 
 ## Ticket 6.2: Direct two agents at once
 
-The feature is reservations. A person can reserve an item that is on loan. When it comes back,
-the page shows who is next.
+Each item gets a category. Staff can filter the list by category, and see how many items of each
+category are free.
 
 Acceptance criteria:
 
-- You split the work into two parts, and you write the API contract between them first.
-- The two agents never change the same file.
-- Each agent works on its own branch or in its own worktree.
+- You write the API contract between the two parts before either agent starts.
+- One agent builds the API, and the other builds the page. They never change the same file.
+- Each agent works in its own worktree.
 - You merge both parts, and the full feature works with tests.
+- You compare the total time with your guess for one agent. You include your own time.
 
 Questions:
 
-1. How did you decide where to split the work?
+1. What did the contract leave out?
 2. What went wrong when you joined the parts?
-3. Was this faster than one agent? Include your own time.
+3. When would you not use two agents?
 
-## Ticket 6.3: Judge a review
+## Ticket 6.3: Judge the reviewers
 
-Ask an agent in a new session to review your reservations feature.
+Two agents in new sessions review your category feature. Use two models, one stronger and one
+cheaper. Use two providers if you can.
 
 Acceptance criteria:
 
 - You mark each finding as correct, wrong, or not worth fixing, with a reason.
 - You prove each correct finding with a failing test or clear steps.
-- You name one problem that the reviewer missed.
-- You send the correct findings to an agent, and you check the fixes.
+- A table compares the models by correct findings, wrong findings, and cost.
+- You name one problem that both reviewers missed.
+- You decide which model you will use for reviews, and you say how sure you are.
 
 Questions:
 
 1. Which finding sounded serious but was not?
-2. How do you decide that something is not worth fixing?
-3. Which checks can a script do instead of a reviewer?
+2. Both reviewers agreed on something. Does that prove it?
+3. Which findings could an automatic check have made?
 
 ## Show
 

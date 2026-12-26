@@ -1,8 +1,67 @@
 # Answers for the teacher
 
-If you are the learner, stop here. Reading this file removes the lesson.
+If you are the learner, stop here. Reading this file costs you the lesson.
 
-## Ticket 3.1
+Many tickets have no single correct answer. This file lists facts to check, and mistakes to look
+for. A ticket that is not here needs no private facts.
+
+## Ticket 1.1
+
+In the starting code, the name passes through these places, in order:
+
+1. the input and `submit` in `app/web/src/App.tsx`
+2. `addItem` in `app/web/src/api.ts`
+3. the proxy in `app/web/vite.config.ts`
+4. `NewItem` and `add_item` in `app/api/lending/main.py`
+5. the `items` table, which `app/api/lending/db.py` creates
+6. back through `listItems` and the list in `App.tsx`
+
+The proxy is the part that people miss most often.
+
+A blank name is stopped twice. An empty field is stopped by `required` in the page. A field with
+only spaces passes the page, and the API refuses it with 422.
+
+## Ticket 1.2
+
+The old database file is the common failure. `CREATE TABLE IF NOT EXISTS` does not add a column to
+a table that exists. Tests start with an empty database, so they do not show this. Ask the
+learner to test with the file they already had.
+
+## Ticket 1.3
+
+`%` and `_` have a special meaning in SQL `LIKE`. A search for `%` then finds every item. The
+search must escape them, or compare the text in another way.
+
+## Ticket 2.1
+
+Look for these gaps in the specification:
+
+- whether an item can be due today
+- which computer decides what "today" is
+- two people lending the same item in the same second
+- a second return that changes the first date
+
+## Ticket 3.2
+
+One common design has a table of waiting people, with an order. Another stores the next person on
+the item, which cannot hold a line of people. Accept any two designs that really differ. Look for
+these unagreed assumptions:
+
+- One person can join the list twice.
+- Nobody can leave the list.
+- The next person gets the item automatically.
+- Anyone can borrow the item while others wait.
+
+A check followed by a separate write can fail when two people act together. A rule in the database,
+or one transaction that does both, is stronger.
+
+## Ticket 3.3
+
+No automatic rule can know whether two loans for "Asha" are one person. A good answer names that
+limit, and lets a person correct it. "asha " and "Asha" can be joined, if the learner states the
+rule. The original text should be kept until somebody confirms the result.
+
+## Ticket 4.1
 
 | Claim | Group | Reason |
 |---|---|---|
@@ -19,7 +78,7 @@ If you are the learner, stop here. Reading this file removes the lesson.
 Late rates by team are Design 23.2%, Support 23.8%, Sales 26.0%, and Finance 26.9%. Finance has
 only 26 loans, so its rate is uncertain. The differences between teams are small.
 
-## Ticket 3.2
+## Ticket 4.2
 
 1. The `+ 1` charges one day too many. A return on the due date costs 5 and must cost 0.
 2. The maximum applies to the person's total. It must apply to each loan, inside `loan_fee`.
@@ -30,10 +89,11 @@ only 26 loans, so its rate is uncertain. The differences between teams are small
 The third problem is the one a user would notice last. The test with `> 0` is also weak,
 because it accepts almost any fee.
 
-## Ticket 3.3
+## Ticket 4.3
 
-Commit nothing on the learner's own branch. Create a new branch from their latest commit, and
-put one bug in it. Use a neutral commit message. Good choices are:
+This is the only ticket where you change the code yourself. Commit nothing on the learner's own
+branch. Create a new branch from their latest commit, and put one bug in it. Use a neutral commit
+message. Good choices are:
 
 - `<=` in place of `<` in the overdue rule.
 - An old list on the page after an item is returned.
@@ -42,7 +102,44 @@ put one bug in it. Use a neutral commit message. Good choices are:
 Make sure that the existing tests still pass. Tell the learner only what a user would see. They
 could read the code difference in Git, so ask them not to do that until they have a cause.
 
-## Ticket 5.1
+## Ticket 4.4
+
+Expect these findings in most copies:
+
+- The app has no login, so anyone who can reach the API can change any loan. Nothing records who
+  did it. This is usually the most serious problem.
+- React shows HTML in a name as plain text, so the page is safe there. The learner should prove it
+  and not only say it.
+- SQL that is built by joining strings is serious. The starting code passes values separately.
+- Names may have no length limit in the parts that the builder added.
+
+## Ticket 5.2
+
+A check that never failed proves nothing, so the three planted breaks matter most. Look for a
+command that prints an error but still ends with exit code 0. An agent reads that as success.
+
+## Ticket 5.3
+
+Three runs of each can show only a large difference. "I cannot tell" is a correct conclusion. The
+order of the runs, the model version, and leftover files can all change the result.
+
+## Ticket 7.1
+
+A simple solution can match item names, and read a few date forms with fixed rules. It often does
+well on clean sentences and badly on spelling mistakes. A wrong value looks correct to the person
+who checks the form, so it is worse than an empty one.
+
+## Ticket 7.2
+
+A prompt that says "ignore attacks" is not protection. The protection is in the design. The model
+can only fill in a draft, code checks the draft, and a person saves it.
+
+## Ticket 7.3
+
+With ten examples aside, one example is 10% of the score. A small difference between two versions
+may be chance. Challenge a learner who calls it an improvement.
+
+## Ticket 8.1
 
 | Category | Late | Loans | Rate |
 |---|---|---|---|
@@ -52,9 +149,7 @@ could read the code difference in Git, so ask them not to do that until they hav
 | Projector | 10 | 60 | 16.7% |
 
 A late item is usually 3 days late, by the median. No team stands out clearly, as the team rates
-for ticket 3.1 show. "Trouble" can also mean days late, so accept another clear definition.
+for ticket 4.1 show.
 
-## Ticket 5.3
-
-There is no single correct answer. A strong page is about cameras, because the evidence there is
-clearest. A weak page promises a result that the data cannot show.
+There is no single correct recommendation. A strong page is about cameras, because the evidence
+there is clearest. A weak page promises a result that the data cannot show.
