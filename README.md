@@ -19,7 +19,21 @@ You begin with one exact ticket and one prompt. You end by deciding what a produ
 | [7. AI features](levels/7-ai-features.md) | Building with a model | Build a feature that calls a model, and test it |
 | [8. Decide](levels/8-decide.md) | Product judgment | Use evidence to choose, refuse, and explain |
 
-You build one practice app through the whole course. It is a desk that lends items to people.
+## The app you will build
+
+The app is called Lending desk. An office lends out laptops, cameras, and cables. Staff use the app
+to record who has each item, and when it is due back.
+
+You start with a very small version that works. It can list items and add an item. By the end, your
+version can also:
+
+- lend items, take them back, and show which ones are overdue
+- keep a waiting list for an item that is on loan
+- show the history and category of each item
+- fill in a loan form from a typed sentence, with the help of a model
+
+The page is built with React and TypeScript. The API is built with Python and FastAPI, and the data
+is in SQLite. You do not need to know these tools before you start.
 
 ## The honesty rule
 
@@ -35,18 +49,39 @@ a newer 24 release. Node 22.22.2 or a newer 22 release also works.
 
 You also need an AI coding agent that can read files and run commands. Any provider is fine.
 
-1. Make your own copy of this repo. Keep it private, because your notes will be in it.
-2. Start the API in one terminal:
+1. Fork this repo on GitHub, with the "Fork" button. A fork is your own copy.
+2. On your fork, press "Code" and copy the address. Then clone it, which copies it to your computer:
+
+   ```bash
+   git clone ADDRESS-OF-YOUR-FORK
+   ```
+
+3. Open a terminal in the new `ticket-to-product` folder, and start the API:
 
    ```bash
    cd app/api && uv sync && uv run uvicorn lending.main:app --reload
    ```
 
-3. Start the web app in a second terminal, and open the address it prints:
+4. Open a second terminal in the `ticket-to-product` folder, and start the web app:
 
    ```bash
    cd app/web && npm install && npm run dev
    ```
+
+5. Open the address that the second terminal prints. You should see the title "Lending desk" and the
+   message "There are no items yet". Add one item to confirm that everything works.
+
+Push your work to your fork at the end of each day. Do not open a pull request to this repo.
+
+**Who can see your notes?** A fork of a private repo is private. A fork of a public repo is public,
+and you cannot change that. Never write passwords, keys, or private facts about people in it.
+
+## Your first day
+
+1. Finish the setup above.
+2. Read the next two parts of this page.
+3. Start a teacher session. It will give you ticket 0.1, which you do in your usual way.
+4. After ticket 0.1, start level 1 with the teacher.
 
 ## Two sessions, two jobs
 
