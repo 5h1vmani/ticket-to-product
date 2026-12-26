@@ -4,8 +4,10 @@ You write the notes yourself, without AI. Each note is at most 250 words. If a p
 to say, write one sentence that says so.
 
 - For ticket 1.1, copy `TEMPLATE.md` to `1-1.md`. Fill in the first part before anything is built.
-- Save prompts, specifications, designs, and longer pages as their own files. Use names such as
-  `1-2-prompt.md`. An AI may help with one of these files when the ticket allows it.
+- Save the main prompt of each ticket in its own file, such as `1-1-prompt.md`.
+- When a ticket asks for a list, a table, a specification, or a longer page, save it as its own file
+  too. Use a name such as `1-1-list.md`. An AI may help with one of these when the ticket allows it.
+- Answer the ticket's questions in the conversation with the teacher. You do not write them down.
 - At the end of level 1, copy `SHOW-TEMPLATE.md` to `show-1.md`. Say where the recording is.
-- "Result" begins with the word "Passed" or "Repeat". Your mentor writes it. If you have no
+- In the show note, "Result" begins with the word "Passed" or "Repeat". Your mentor writes it. If you have no
   mentor, watch your recording on the next day, and write it yourself.

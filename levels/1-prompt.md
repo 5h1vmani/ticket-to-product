@@ -25,12 +25,13 @@ Before you direct changes to an app, you must know its parts.
 Ask a builder to explain what happens when a person adds an item. Follow the item's name from the
 button to the database and back. Open each file that it names.
 
-Then have the builder change the heading "Items" so that it shows the count.
+Then, in the same session, have the builder change the heading "Items" so that it shows the count.
 
 Acceptance criteria:
 
 - Your own list names each file and function that the item's name passes through, in order.
-- You predict what a blank name does before you try it. You try it in the page and in the API.
+- You predict what a blank name does before you try it. You try it in the page. Then you try it in
+  the API, at <http://127.0.0.1:8000/docs>.
 - With three items, the heading reads "Items (3)". While the items load, it has no number.
 - You read the full change, and you can say what each changed line does.
 

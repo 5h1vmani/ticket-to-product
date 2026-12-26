@@ -49,7 +49,8 @@ a newer 24 release. Node 22.22.2 or a newer 22 release also works.
 
 You also need an AI coding agent that can read files and run commands. Any provider is fine.
 
-1. Fork this repo on GitHub, with the "Fork" button. A fork is your own copy.
+1. Fork this repo on GitHub, with the "Fork" button. A fork is your own copy. If the repo is
+   private, its owner must first invite you, and you must accept the invitation.
 2. On your fork, press "Code" and copy the address. Then clone it, which copies it to your computer:
 
    ```bash
@@ -70,6 +71,7 @@ You also need an AI coding agent that can read files and run commands. Any provi
 
 5. Open the address that the second terminal prints. You should see the title "Lending desk" and the
    message "There are no items yet". Add one item to confirm that everything works.
+6. Open <http://127.0.0.1:8000/docs>. This page lets you call the API directly, without the web app.
 
 Push your work to your fork at the end of each day. Do not open a pull request to this repo.
 
@@ -93,7 +95,8 @@ send this message:
 > Read teacher/TEACHER.md. You are my teacher. Start my next step.
 
 **The builder** writes the code. Open a new session in the `app/` folder. You decide what to tell
-it, and that is the skill you practise. Start a new builder session for each ticket.
+it, and that is the skill you practise. Start a new builder session for each ticket, unless the
+ticket asks for more than one.
 
 You can use a different provider for each one.
 
@@ -101,13 +104,14 @@ You can use a different provider for each one.
 
 1. **Scope.** Settle what is wanted. Write it in your note before anything is built.
 2. **Design.** Ask the builder for its plan. Read it, and correct its assumptions.
-3. **Build.** Let the builder work on a branch.
+3. **Build.** Create a branch from `main`, such as `ticket-1-1`. Let the builder work there.
 4. **Verify.** Check each acceptance criterion yourself. Do not trust the builder's summary.
 5. **Explain.** Answer the teacher's questions with other tools closed.
 6. **Improve.** Decide whether a new rule or check would prevent a mistake you saw.
 
-Then finish your note, commit, and merge the branch. [progress/README.md](progress/README.md)
-explains the notes. To see where you are, run `python3 scripts/check.py`.
+Then finish your note, commit, and merge the branch into `main`. Some tickets name other branches,
+and then you follow the ticket. [progress/README.md](progress/README.md) says what to write, and
+where. To see where you are, run `python3 scripts/check.py`.
 
 Levels 1 to 8 each end with a three-minute recording. You explain your work with no script and no
 AI. If you have a mentor, give them [MENTOR.md](MENTOR.md).
