@@ -46,7 +46,11 @@ Questions:
 An item can have a note, such as "The charger is missing". You build this twice.
 
 First, start a session on a branch named `weak-prompt`. Send only "Add notes to items". Do not
-correct it. Then start a new session on a branch named `full-prompt`, and send your best prompt.
+correct it. Then go back to `main`. Start a new session on a branch named `full-prompt`, and send your
+best prompt.
+
+Both branches use the same database file, `app/api/lending.db`. Before the first build, stop the API
+and copy that file. Put the copy back before you test each branch.
 
 Acceptance criteria for the feature:
 
@@ -59,6 +63,7 @@ Acceptance criteria for the feature:
 
 Acceptance criteria for the experiment:
 
+- You mark the six parts in your full prompt. If you left one out, you say why.
 - You check both results against the same list, before you read either agent's summary.
 - For each difference, you name the sentence in your prompt that caused it, or you say that you
   do not know.

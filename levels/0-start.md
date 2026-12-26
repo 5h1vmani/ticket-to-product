@@ -29,7 +29,8 @@ Acceptance criteria:
   your computer.
 - You create a conflict on purpose. You change the same sentence on `main` and on a new branch, and then
   you merge them. You choose the final sentence.
-- You undo one commit that is already on GitHub, with a new commit. `git revert` does this.
+- You make one new small commit and push it. Then you undo it with a new commit, and push that too.
+  `git revert` does this.
 - You copy `progress/TEMPLATE.md` to `progress/0-1.md`, fill in each part, commit it, and push it.
 
 Questions:

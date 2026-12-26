@@ -23,7 +23,7 @@ The data was taken on 31 March 2026. An empty `returned_on` means that the item 
 
 Acceptance criteria:
 
-- You put each numbered claim into one of three groups. They are correct, wrong, and not
+- You put each numbered claim into one of four groups. They are correct, wrong, misleading, and not
   supported by the data.
 - An agent may write the calculations. You check each important number in a second way.
 - You rewrite the report yourself in at most 100 words, with only what you can prove.
@@ -42,7 +42,8 @@ same folder. All the tests pass. The code does not follow the rules.
 Run the tests with this command:
 
 ```bash
-cd exercises/review && uv run --project ../../app/api pytest -q
+cd exercises/review
+uv run --project ../../app/api pytest -q
 ```
 
 Acceptance criteria:
@@ -61,8 +62,10 @@ Questions:
 
 ## Ticket 4.3: Find a hidden bug
 
-Commit your work. Ask the teacher to create a branch and put one realistic bug in your app. The
-teacher tells you only what a user would report.
+Commit your work. Ask the teacher to create a branch and put one realistic bug in your app. Look away
+until the teacher says that it is ready. The teacher tells you only what a user would report.
+
+Do not compare the branch with `main` until you have found the cause. Tell the builder the same.
 
 Acceptance criteria:
 
@@ -88,7 +91,8 @@ Acceptance criteria:
 - You call the API directly, and you skip every check that the page makes.
 - You search the code and the Git history for passwords and keys.
 - For each package the builder added, you confirm that it is real, needed, and maintained.
-- You rank what you find by the harm it could do, and you fix the most serious problem.
+- You rank what you find by the harm it could do. If the most serious problem is that there is no
+  login, leave it open, because level 8 returns to it. Fix the next one.
 
 Questions:
 

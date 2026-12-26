@@ -1,11 +1,11 @@
-"""Run with: python3 -m unittest discover scripts"""
+"""Run with: uv run --no-project --python 3.12 python -m unittest discover scripts"""
 
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
-from check import ROOT, course_steps, inspect
+from check import ROOT, course_steps, inspect, is_passed
 
 NOTE = (
     "## What I agreed to build\na\n## Assumptions I corrected\nb\n"
@@ -45,9 +45,31 @@ class CheckTest(unittest.TestCase):
         self.write("0-1.md", NOTE.replace("\nc\n", "\n"))
         current, problems = inspect(self.root)
         self.assertIn(
-            "Ticket 0.1 (these parts are empty: How I know it works)", current
+            "Ticket 0.1 (these parts are missing or empty: How I know it works)",
+            current,
         )
         self.assertEqual(problems, [])
+
+    def test_careless_headings_are_understood(self):
+        note = NOTE.replace("## How I know it works", "###how i know it works:")
+        note = note.replace("\nb\n", "\n## My own heading\nb\n")
+        self.write("0-1.md", "\ufeff" + note)
+        self.assertIn("Ticket 0.2", inspect(self.root)[0])
+
+    def test_a_dash_or_a_comment_does_not_fill_a_part(self):
+        for empty in ("-", "<!-- later -->"):
+            self.write("0-1.md", NOTE.replace("\nc\n", f"\n{empty}\n"))
+            self.assertIn("How I know it works", inspect(self.root)[0])
+
+    def test_a_note_in_another_encoding_is_named(self):
+        (self.root / "progress" / "0-1.md").write_bytes(NOTE.encode("utf-16"))
+        self.assertIn("progress/0-1.md is not saved as UTF-8", inspect(self.root)[1][0])
+
+    def test_only_a_clear_passed_counts(self):
+        for good in ("Passed.", "**Passed**", "- passed", "Result: Passed. Clear."):
+            self.assertTrue(is_passed(good), good)
+        for bad in ("Repeat.", "Passed? No, repeat.", "Not passed", ""):
+            self.assertFalse(is_passed(bad), bad)
 
     def test_a_skipped_ticket_is_a_problem(self):
         self.write("1-2.md", NOTE)
@@ -59,7 +81,9 @@ class CheckTest(unittest.TestCase):
 
     def test_only_a_passed_show_opens_the_next_level(self):
         self.finish_level_1("Repeat. The path was not clear.")
-        self.assertIn("Show 1 (the result is not Passed)", inspect(self.root)[0])
+        self.assertIn(
+            "Show 1 (the result does not begin with Passed)", inspect(self.root)[0]
+        )
         self.finish_level_1("Passed. The path was clear.")
         self.assertIn("Ticket 2.1", inspect(self.root)[0])
 

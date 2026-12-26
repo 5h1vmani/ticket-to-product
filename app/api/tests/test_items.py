@@ -24,3 +24,9 @@ def test_an_added_item_appears_in_the_list(client):
 def test_a_blank_name_is_refused(client):
     assert client.post("/api/items", json={"name": "   "}).status_code == 422
     assert client.get("/api/items").json() == []
+
+
+def test_a_foreign_host_name_is_refused(client):
+    response = client.get("/api/items", headers={"Host": "other.example"})
+
+    assert response.status_code == 400

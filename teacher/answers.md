@@ -65,14 +65,14 @@ rule. The original text should be kept until somebody confirms the result.
 
 | Claim | Group | Reason |
 |---|---|---|
-| 1 | Correct count | There are 240 rows. "Strong demand" has no comparison, so it is not supported. |
+| 1 | Correct | There are 240 rows. "Strong demand" has no comparison, so it is not supported. |
 | 2 | Correct | 59 of 240 is 24.6%. This counts 3 items that were still out and overdue. |
 | 3 | Correct | 22 of 45 camera loans were late. |
 | 4 | Wrong | 14 of 65 cable loans were late, which is 21.5%. The reason given is also not supported. |
-| 5 | Wrong conclusion | Design has the most late loans because it borrows most. Its rate is 22 of 95, or 23.2%, the lowest of the four teams. |
+| 5 | Misleading | Design has the most late loans because it borrows most. Its rate is 22 of 95, or 23.2%, the lowest of the four teams. |
 | 6 | Misleading | The mean of the 56 late returns is 5.55 days. The median is 3 days. A few very late items raise the mean. |
 | 7 | Correct | 9 rows have no return date, and 3 of them were due before 31 March. |
-| 8 | Not supported | The two rates are correct. The data gives no cause. Also, 6 March loans were still out and not yet due, so the March rate may rise. |
+| 8 | Not supported | The two rates are correct by month of lending. The data gives no cause. Also, 6 March loans were still out and not yet due, so the March rate may rise. |
 | 9 | Not supported | The data holds nothing about reminders. |
 
 Late rates by team are Design 23.2%, Support 23.8%, Sales 26.0%, and Finance 26.9%. Finance has
@@ -95,7 +95,7 @@ This is the only ticket where you change the code yourself. Commit nothing on th
 branch. Create a new branch from their latest commit, and put one bug in it. Use a neutral commit
 message. Good choices are:
 
-- `<=` in place of `<` in the overdue rule.
+- An overdue filter that also counts items that were returned late.
 - An old list on the page after an item is returned.
 - A return that updates the wrong loan when an item has several loans.
 
@@ -107,7 +107,7 @@ could read the code difference in Git, so ask them not to do that until they hav
 Expect these findings in most copies:
 
 - The app has no login, so anyone who can reach the API can change any loan. Nothing records who
-  did it. This is usually the most serious problem.
+  did it. This is usually the most serious problem. It stays open until ticket 8.2.
 - React shows HTML in a name as plain text, so the page is safe there. The learner should prove it
   and not only say it.
 - SQL that is built by joining strings is serious. The starting code passes values separately.
@@ -141,6 +141,33 @@ may be chance. Challenge a learner who calls it an improvement.
 
 ## Ticket 8.1
 
+Look for these in the list of what the app needs:
+
+- the SQLite file, which many hosts delete at a restart
+- the proxy in `app/web/vite.config.ts`, which works only during development
+- the host names in `app/api/lending/main.py`, which allow only local names, so a live app answers 400
+- the key for the model
+
+Other databases use different SQL in places, such as the `?` marks and `lastrowid`. Do not trust your own
+memory about a host's plan. Ask the learner for the page that proves it.
+
+## Ticket 8.2
+
+- The page can hide a button, but only the API can refuse a request. Check that every route needs a login,
+  including the routes from earlier levels. The `/docs` page may stay public if every call is refused.
+- A pushed key stays in the Git history, and people may have copied it. The learner must cancel the key at
+  the provider and create a new one.
+- If the learner works alone, they may use their own phone, and write where they hesitated.
+
+## Ticket 8.3
+
+- The tests passed because they set their own values. They never checked the settings of the live app.
+- Old code can fail when a release also changed the shape of the data. A safe change to the data works with
+  both the old and the new code.
+- Practise on invented data only. If the learner cannot restore a backup, the backup does not count.
+
+## Ticket 9.1
+
 | Category | Late | Loans | Rate |
 |---|---|---|---|
 | Camera | 22 | 45 | 48.9% |
@@ -150,6 +177,10 @@ may be chance. Challenge a learner who calls it an improvement.
 
 A late item is usually 3 days late, by the median. No team stands out clearly, as the team rates
 for ticket 4.1 show.
+
+Each category has one loan length. Laptops have 14 days, cameras and cables have 7, and projectors have
+3. Cameras and cables have the same length but very different late rates, so length alone does not
+explain the cameras.
 
 There is no single correct recommendation. A strong page is about cameras, because the evidence
 there is clearest. A weak page promises a result that the data cannot show.

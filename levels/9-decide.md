@@ -1,4 +1,4 @@
-# Level 8: Decide
+# Level 9: Decide
 
 Nobody gives you a ticket. You decide what to build, and you explain the decision.
 
@@ -12,28 +12,28 @@ Nobody gives you a ticket. You decide what to build, and you explain the decisio
 - A clear "no" with a reason is kinder than a "maybe" that never happens.
 - An AI can argue for any choice. Ask it to argue against yours.
 
-## Ticket 8.1: Recommend one action from data
+## Ticket 9.1: Recommend one action from data
 
 The lending desk can change one thing next month. Use
 [the loan data](../exercises/data/loans.csv) to recommend it.
 
 Acceptance criteria:
 
-- You write what you expect before you look at the data.
-- You find which category is late most often, how late a late item usually is, and whether one team
-  stands out.
-- You check each number in two ways, and another person can run your calculation again.
+- You start from the facts that you proved in ticket 4.1. You do not calculate them again.
+- You ask the data one new question that could change your recommendation. For example, does the length
+  of the loan explain the late returns? You write what you expect before you calculate it.
+- You check the new answer in two ways, and another person can run your calculation again.
 - Your page has at most 300 words, and the first sentence is the recommendation.
 - It says what the data does not show, and what result would prove you wrong.
 - The teacher plays a manager who disagrees. You answer three objections.
 
 Questions:
 
-1. Which of your expectations was wrong?
+1. Was your expectation right, and how did the answer change your recommendation?
 2. What is your weakest argument?
 3. What data would you collect next?
 
-## Ticket 8.2: Choose two of eight
+## Ticket 9.2: Choose two of eight
 
 You have time for two of these requests:
 
@@ -43,7 +43,7 @@ You have time for two of these requests:
 4. Record damage when an item is returned.
 5. Print a label with a code for each item.
 6. Export all loans to a spreadsheet.
-7. Add a login, so that only staff can change loans.
+7. Add a page where each borrower sees their own loans.
 8. Block people who return items late three times.
 
 Acceptance criteria:
@@ -60,7 +60,7 @@ Questions:
 2. Which request was a solution that hid a different problem?
 3. What new fact would change your decision?
 
-## Ticket 8.3: Deliver one choice
+## Ticket 9.3: Deliver one choice
 
 Write your own ticket for your first choice. Then deliver it with agents and your harness.
 
@@ -68,7 +68,9 @@ Acceptance criteria:
 
 - Your ticket has acceptance criteria that another person could check.
 - You name one part that you left out to finish sooner.
-- The feature works, has tests, and meets your criteria.
+- The feature works in the live app, has tests, and meets your criteria.
+- Before the release, you say how you would go back if it fails.
+- If you closed the live app, a preview is enough.
 - You find one older feature that is not worth its cost, and you remove it safely.
 - You write a release note of at most 80 words for the people who use the desk.
 
@@ -78,11 +80,11 @@ Questions:
 2. Where did your ticket turn out to be wrong?
 3. What would you do differently if you had half the time?
 
-## Ticket 8.4: Say no
+## Ticket 9.4: Say no
 
 Acceptance criteria:
 
-- You write to one requester from ticket 8.2 and refuse the request, in at most 100 words. You
+- You write to one requester from ticket 9.2 and refuse the request, in at most 100 words. You
   write it without AI.
 - The teacher plays that person, who is unhappy. You answer without a false promise.
 - You write what you would build in the next month, and what you would not.
@@ -93,7 +95,7 @@ Questions:
 2. Which sentence in your message would you change now?
 3. Is there anything you should promise, and when?
 
-## Ticket 8.5: Compare yourself with the start
+## Ticket 9.5: Compare yourself with the start
 
 Do this ticket in the way you work now: "Staff want to retire an old item. It must leave the list,
 but its loans must stay." The teacher gives no help until you finish.

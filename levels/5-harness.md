@@ -23,9 +23,9 @@ Then improve `app/AGENTS.md`. You decide what it says. An agent may help with th
 
 Acceptance criteria:
 
-- Each rule prevents a mistake from your notes. You can name the ticket.
 - The file has at most 40 lines.
 - It says how to run and check the app, and what an agent must not change.
+- Each other rule prevents a mistake from your notes. You can name the ticket.
 - You remove any rule that a good agent already follows without being told.
 - A new builder session follows the rules on a small task, and you confirm it.
 
@@ -48,6 +48,8 @@ Acceptance criteria:
 - You break the code in three ways, and the command fails each time.
 - Each failure message says what is wrong and where.
 - `app/AGENTS.md` tells the agent to run the command before it says the work is finished.
+- A GitHub Action in your fork also runs the command on each pull request. The agent cannot skip it.
+  You see it stop one bad change. A new fork may need Actions turned on first, in its "Actions" tab.
 
 Questions:
 
@@ -70,7 +72,7 @@ Acceptance criteria:
   it.
 - You do not change the task after you see a result.
 - You state one conclusion, and one reason to doubt it.
-- You keep or remove one part of the harness because of the result.
+- You say what you will keep, remove, or test next. "The result cannot decide" is a valid answer.
 
 Questions:
 

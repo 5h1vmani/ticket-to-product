@@ -17,7 +17,8 @@ You begin with one exact ticket and one prompt. You end by deciding what a produ
 | [5. Harness](levels/5-harness.md) | Harness engineering | Improve the rules and checks around an agent |
 | [6. Direct](levels/6-direct.md) | Working with several agents | Split, delegate, compare, and control cost |
 | [7. AI features](levels/7-ai-features.md) | Building with a model | Build a feature that calls a model, and test it |
-| [8. Decide](levels/8-decide.md) | Product judgment | Use evidence to choose, refuse, and explain |
+| [8. Ship](levels/8-ship.md) | Running a live app | Release it safely, and recover when it breaks |
+| [9. Decide](levels/9-decide.md) | Product judgment | Use evidence to choose, refuse, and explain |
 
 ## The app you will build
 
@@ -31,6 +32,7 @@ version can also:
 - keep a waiting list for an item that is on loan
 - show the history and category of each item
 - fill in a loan form from a typed sentence, with the help of a model
+- run online, with a login
 
 The page is built with React and TypeScript. The API is built with Python and FastAPI, and the data
 is in SQLite. You do not need to know these tools before you start.
@@ -47,7 +49,21 @@ Rough English is fine. "I don't know" is a good answer, because the teacher can 
 You need Git, Python 3.12 or newer, [uv](https://docs.astral.sh/uv/), and Node. Use Node 24.15 or
 a newer 24 release. Node 22.22.2 or a newer 22 release also works.
 
-You also need an AI coding agent that can read files and run commands. Any provider is fine.
+You also need two more things:
+
+- **A GitHub account**, and a terminal that is signed in to it. `gh auth login` is one way, with the
+  [GitHub CLI](https://cli.github.com/).
+- **An AI coding agent** that can read files and run commands. Any provider is fine.
+
+Before your first commit, tell Git who you are. Every commit shows this name and email to everyone. GitHub
+gives you a private address in Settings, under Emails. It ends with `users.noreply.github.com`.
+
+```bash
+git config --global user.name "YOUR NAME"
+git config --global user.email "YOUR-PRIVATE-GITHUB-ADDRESS"
+```
+
+Then follow these steps. If one fails, ask your agent to explain the error message.
 
 1. Fork this repo on GitHub, with the "Fork" button. A fork is your own copy. If the repo is
    private, its owner must first invite you, and you must accept the invitation.
@@ -60,13 +76,17 @@ You also need an AI coding agent that can read files and run commands. Any provi
 3. Open a terminal in the new `ticket-to-product` folder, and start the API:
 
    ```bash
-   cd app/api && uv sync && uv run uvicorn lending.main:app --reload
+   cd app/api
+   uv sync
+   uv run uvicorn lending.main:app --reload
    ```
 
 4. Open a second terminal in the `ticket-to-product` folder, and start the web app:
 
    ```bash
-   cd app/web && npm install && npm run dev
+   cd app/web
+   npm install
+   npm run dev
    ```
 
 5. Open the address that the second terminal prints. You should see the title "Lending desk" and the
@@ -112,9 +132,9 @@ You can use a different provider for each one.
 
 Then finish your note and commit it. Open a pull request inside your own fork, read it, and merge the
 branch into `main`. Some tickets name other branches, and then you follow the ticket. [progress/README.md](progress/README.md) says what to write, and
-where. To see where you are, run `python3 scripts/check.py`.
+where. To see where you are, run `uv run scripts/check.py`.
 
-Levels 1 to 8 each end with a three-minute recording. You explain your work with no script and no
+Levels 1 to 9 each end with a three-minute recording. You explain your work with no script and no
 AI. If you have a mentor, give them [MENTOR.md](MENTOR.md).
 
 ## When you are stuck
@@ -123,3 +143,9 @@ AI. If you have a mentor, give them [MENTOR.md](MENTOR.md).
 2. Ask the teacher for a hint, and not for the answer.
 3. After 30 minutes with no progress, start a new builder session with a better prompt.
 4. If you still cannot continue, write what you do not know in your note, and ask a person.
+
+## Licence
+
+This course uses the [GNU Affero General Public License, version 3](LICENSE). You may use it, change it,
+and share it. If you share a changed copy, or let people use one online, you must offer them its source
+code under the same licence. Your public fork does that when your live app links to it.

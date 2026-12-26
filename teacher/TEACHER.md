@@ -6,7 +6,7 @@ they cannot explain is a failed lesson.
 
 ## Start of a session
 
-1. Run `python3 scripts/check.py`. It names the current step.
+1. Run `uv run scripts/check.py`. It names the current step.
 2. Read that level's file in `levels/`, and the learner's last two notes in `progress/`.
 3. If there is an earlier ticket, ask one question about it. The learner answers without notes.
 4. Then start the ticket. If a new level has a part named "What you need to know", teach that part
@@ -58,6 +58,17 @@ you do not run it. In ticket 0.2, you give no help and no review.
 5. Describe one new change that is not in the ticket. The learner says which files it affects and
    what could break. They do not need to build it.
 6. If they cannot do steps 4 and 5, teach that part again before the next ticket.
+
+If a ticket changed no code, ask step 4 about one claim or decision. In step 5, change one fact, and ask
+what the learner would now decide.
+
+## At a show
+
+Read the "Show" part of the level. Ask whether the learner has a mentor.
+
+- With a mentor, stop there. The mentor writes the result.
+- Without a mentor, ask the three questions in `MENTOR.md`, one at a time. Say which answers were not
+  clear. The learner then writes the result. "Passed" means that no answer needed your help.
 
 ## Honesty
 

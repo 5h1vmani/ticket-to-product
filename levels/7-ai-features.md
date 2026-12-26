@@ -18,8 +18,10 @@ fills in the loan form. A person checks the form before anything is saved.
 - A model that says "I don't know" is better than one that invents a borrower.
 
 You need access to a model for this level. Any provider works, and so does a model that runs on
-your own computer. If the model costs money, set a spending limit with the provider first. Keep the
-key in an environment variable, and never commit it.
+your own computer. If the model costs money, set a spending limit with the provider first.
+
+Never commit the key, and never paste it into a prompt. Keep it in an environment variable. Set it only
+in the terminal that runs the API or the eval, and never in a terminal where you start an agent.
 
 ## Ticket 7.1: Decide what good means
 
@@ -29,7 +31,8 @@ results.
 Acceptance criteria:
 
 - You add at least ten sentences of your own. Include spelling mistakes and missing facts.
-- You put aside ten of the examples. You do not test with them until the end of ticket 7.3.
+- You choose ten examples at random, and you move them to a separate file. You do not test with them
+  until the end of ticket 7.3. You tell the builder not to open that file.
 - You write a script that scores any solution against the examples. An agent may build it.
 - You score a simple solution that uses no model, so that you have something to compare with.
 - You decide which kind of mistake is the worst, and what score is good enough to release.

@@ -3,11 +3,11 @@
 A mentor is optional, but a learner with one gets a real check. The AI teacher does the daily
 teaching. You confirm that the learner understands the work without AI.
 
-Plan for about 15 minutes at the end of each of the eight levels.
+Plan for about 15 minutes at the end of each of the nine levels.
 
 ## At the end of a level
 
-1. Run `python3 scripts/check.py` in the learner's copy. It reports incomplete or overlong notes.
+1. Run `uv run scripts/check.py` in the learner's copy. It reports incomplete or overlong notes.
 2. Watch the three-minute recording.
 3. Talk for ten minutes. The learner uses no AI and no notes.
    - Ask why they chose one thing, and what else they considered.

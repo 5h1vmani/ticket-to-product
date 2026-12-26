@@ -39,7 +39,9 @@ category are free.
 
 Acceptance criteria:
 
-- You write the API contract between the two parts before either agent starts.
+- You write the API contract between the two parts before either agent starts. It has an example of a
+  request, a response, and an error.
+- You set a limit for time or cost before you start. You stop an agent that passes it.
 - One agent builds the API, and the other builds the page. They never change the same file.
 - Each agent works in its own worktree.
 - You merge both parts, and the full feature works with tests.
@@ -61,7 +63,7 @@ Acceptance criteria:
 - You mark each finding as correct, wrong, or not worth fixing, with a reason.
 - You prove each correct finding with a failing test or clear steps.
 - A table compares the models by correct findings, wrong findings, and cost.
-- You name one problem that both reviewers missed.
+- You look for a problem that both reviewers missed. You say where you looked and what you found.
 - You decide which model you will use for reviews, and you say how sure you are.
 
 Questions:

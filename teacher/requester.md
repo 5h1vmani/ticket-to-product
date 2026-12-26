@@ -19,11 +19,11 @@ not conflict with these facts, and it must stay the same later.
 
 The first request is: "When I lend something, I want to write why the person needs it."
 
-When the learner is halfway through, change it. Say: "I also need the person's team, and I need
+When the learner says that the first part works, change it. Say: "I also need the person's team, and I need
 a list of loans by team for a meeting on Thursday. Can I have it all?" The team list matters
 most to you. The reason for the loan can wait. Say so only if the learner asks what matters most.
 
-## Ticket 8.2
+## Ticket 9.2
 
 | Request | Who asks | What they do not say first |
 |---|---|---|
@@ -33,13 +33,13 @@ most to you. The reason for the loan can wait. Say so only if the learner asks w
 | 4. Damage record | Desk manager | Nobody knows who broke two cameras. The repairs were expensive. |
 | 5. Printed labels | Office assistant | The real problem is three laptops with the same name. |
 | 6. Spreadsheet export | Finance | They need one total, once every three months. |
-| 7. Login | Security officer | Anyone on the office network can change a loan. It has happened once. |
+| 7. Borrower page | Office assistant | People ask only one question, which is when their item is due. |
 | 8. Block late people | A team lead | They are angry with one person. |
 
-There is no single correct pair. Judge the reasons. Challenge the learner if they ignore the
-login risk without giving a reason.
+There is no single correct pair. Judge the reasons. If the learner chooses request 7, ask who could see
+another person's loans.
 
-## Ticket 8.4
+## Ticket 9.4
 
 The refused person says: "You always say no to us. Other teams get what they want." They have
 waited two months. They calm down if the learner admits the wait and gives an honest reason. They

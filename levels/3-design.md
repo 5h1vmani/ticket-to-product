@@ -46,7 +46,8 @@ Acceptance criteria:
 - You find at least one assumption in each design that you did not agree to.
 - Your decision record is at most 200 words, in `progress/3-2-decision.md`. You write it.
 - The feature is built from your corrected design.
-- A test shows what happens when two people join the waiting list at nearly the same time.
+- A test shows what happens when two people join the waiting list at nearly the same time. You remove
+  the protection once, and you see the test fail.
 
 Questions:
 
@@ -57,7 +58,7 @@ Questions:
 ## Ticket 3.3: Change stored data safely
 
 Today the borrower is only text on a loan. "Asha" and "asha " count as two people. Store each
-person once, and connect the loans to people.
+person once, and connect the loans and the waiting list to people.
 
 Acceptance criteria:
 

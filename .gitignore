@@ -4,7 +4,21 @@ dist/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
-*.db
 *.tsbuildinfo
 .DS_Store
-.env
+
+# Keys and local settings
+.env*
+!.env.example
+*.pem
+.claude/settings.local.json
+
+# Databases and their copies
+*.db*
+*.sqlite*
+
+# Recordings
+*.mp4
+*.mov
+*.webm
+*.mkv

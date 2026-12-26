@@ -4,11 +4,16 @@ import sqlite3
 from typing import Annotated
 
 from fastapi import Depends, FastAPI
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, StringConstraints
 
 from lending.db import get_db
 
 app = FastAPI(title="Lending desk")
+# Another website could otherwise point its own name at this computer and call the API.
+app.add_middleware(
+    TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
+)
 
 Database = Annotated[sqlite3.Connection, Depends(get_db)]
 ItemName = Annotated[

@@ -24,7 +24,7 @@ Acceptance criteria for the specification:
 
 - You answer at least eight questions. You add at least two that the agent did not ask.
 - It is at most 300 words, in `progress/2-1-spec.md`. The agent may write it.
-- It includes a list of the agent's assumptions, and you have marked each one.
+- It includes a list of the agent's assumptions. You have marked each one, and you say how you know.
 - It says what happens with a blank borrower, a due date in the past, and an item that does not
   exist. It also covers an item already on loan, and a second return of the same loan.
 - It names at least two things that are not included.
@@ -64,7 +64,8 @@ Questions:
 
 ## Ticket 2.3: The request changes
 
-Ask the teacher for the third request. When you are halfway through, the requester changes it.
+Ask the teacher for the third request. Tell the teacher when the first part works. The requester then
+changes the request.
 
 Acceptance criteria:
 
