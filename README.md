@@ -9,7 +9,7 @@ You begin with one exact ticket and one prompt. You end by deciding what a produ
 
 | Level | Skill | You will be able to |
 |---|---|---|
-| [0. Start](levels/0-start.md) | Your starting point | Compare your work now with your work at the end |
+| [0. Start](levels/0-start.md) | GitHub basics, and your starting point | Save, share, review, and undo a change |
 | [1. Prompt](levels/1-prompt.md) | Prompt engineering | Give an agent what it needs to do one task well |
 | [2. Scope](levels/2-scope.md) | Specification | Turn a short request into an agreed scope |
 | [3. Design](levels/3-design.md) | Architecture | Read a proposed design and correct it |
@@ -73,7 +73,8 @@ You also need an AI coding agent that can read files and run commands. Any provi
    message "There are no items yet". Add one item to confirm that everything works.
 6. Open <http://127.0.0.1:8000/docs>. This page lets you call the API directly, without the web app.
 
-Push your work to your fork at the end of each day. Do not open a pull request to this repo.
+Push your work to your own fork at the end of each day. This repo does not accept learners' work, so
+never open a pull request here.
 
 **Who can see your notes?** A fork of a private repo is private. A fork of a public repo is public,
 and you cannot change that. Never write passwords, keys, or private facts about people in it.
@@ -82,8 +83,8 @@ and you cannot change that. Never write passwords, keys, or private facts about 
 
 1. Finish the setup above.
 2. Read the next two parts of this page.
-3. Start a teacher session. It will give you ticket 0.1, which you do in your usual way.
-4. After ticket 0.1, start level 1 with the teacher.
+3. Start a teacher session. It will give you ticket 0.1, which teaches the GitHub steps.
+4. Do ticket 0.2 in your usual way. Then start level 1 with the teacher.
 
 ## Two sessions, two jobs
 
@@ -109,8 +110,8 @@ You can use a different provider for each one.
 5. **Explain.** Answer the teacher's questions with other tools closed.
 6. **Improve.** Decide whether a new rule or check would prevent a mistake you saw.
 
-Then finish your note, commit, and merge the branch into `main`. Some tickets name other branches,
-and then you follow the ticket. [progress/README.md](progress/README.md) says what to write, and
+Then finish your note and commit it. Open a pull request inside your own fork, read it, and merge the
+branch into `main`. Some tickets name other branches, and then you follow the ticket. [progress/README.md](progress/README.md) says what to write, and
 where. To see where you are, run `python3 scripts/check.py`.
 
 Levels 1 to 8 each end with a three-minute recording. You explain your work with no script and no

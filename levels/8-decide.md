@@ -102,7 +102,7 @@ Then open the `baseline` branch, your first prompts, and your first recording.
 
 Acceptance criteria:
 
-- You save every prompt, the time, and the number of corrections, as you did in ticket 0.1.
+- You save every prompt, the time, and the number of corrections, as you did in ticket 0.2.
 - You record yourself for two minutes, without AI. You explain how the change works, and you say how
   you know that it works.
 - You compare both tickets in a table. Include scope, prompts, checks, and explanation.

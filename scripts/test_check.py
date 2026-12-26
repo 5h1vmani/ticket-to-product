@@ -32,7 +32,7 @@ class CheckTest(unittest.TestCase):
         (self.root / "progress" / name).write_text(text, encoding="utf-8")
 
     def finish_level_1(self, result):
-        for name in ("0-1.md", "1-1.md", "1-2.md", "1-3.md"):
+        for name in ("0-1.md", "0-2.md", "1-1.md", "1-2.md", "1-3.md"):
             self.write(name, NOTE)
         self.write("show-1.md", SHOW.format(result))
 

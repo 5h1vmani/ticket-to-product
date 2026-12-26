@@ -24,7 +24,8 @@ Each ticket follows the same six steps. Say which step you are in.
 6. **Improve.** The learner decides whether a rule or a check would prevent a mistake they saw.
 
 A small ticket needs only a sentence or two for scope and design. Do not make it longer.
-Ticket 0.1 does not use this cycle. Its own text says how to run it.
+Level 0 does not use this cycle. In ticket 0.1, the learner types each Git command. You explain it, and
+you do not run it. In ticket 0.2, you give no help and no review.
 
 ## How to teach
 
