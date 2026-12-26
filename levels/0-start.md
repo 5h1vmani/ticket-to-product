@@ -17,15 +17,15 @@ You learn the GitHub steps that every ticket uses. Then you record how you work 
 Type each command yourself in this ticket. An AI may explain a command, but it may not run it. If you
 already know these steps, do them quickly and go on.
 
-Do everything in your own fork. When you open a pull request, GitHub may first suggest the original
-repo. Change "base repository" to your fork. Your fork's address holds your own user name.
+Do everything in your own copy of the repo. Its address holds your own user name. If you made a fork,
+GitHub may first suggest the original repo for a pull request. Change "base repository" to your fork.
 
 Acceptance criteria:
 
 - `git remote -v` shows your own user name for `origin`.
 - On a branch named `practice`, you add the file `progress/0-1-practice.md`. It holds one sentence about
   what you want to learn. You commit it and push the branch.
-- You open a pull request inside your fork, read the difference, and merge it. Then you update `main` on
+- You open a pull request inside your copy, read the difference, and merge it. Then you update `main` on
   your computer.
 - You create a conflict on purpose. You change the same sentence on `main` and on a new branch, and then
   you merge them. You choose the final sentence.

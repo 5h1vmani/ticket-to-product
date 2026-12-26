@@ -55,8 +55,8 @@ You also need two more things:
   [GitHub CLI](https://cli.github.com/).
 - **An AI coding agent** that can read files and run commands. Any provider is fine.
 
-Before your first commit, tell Git who you are. Every commit shows this name and email to everyone. GitHub
-gives you a private address in Settings, under Emails. It ends with `users.noreply.github.com`.
+Before your first commit, tell Git who you are. Every commit shows this name and email to anyone who can
+see the repo. GitHub gives you a private address in Settings, under Emails. It ends with `users.noreply.github.com`.
 
 ```bash
 git config --global user.name "YOUR NAME"
@@ -65,12 +65,12 @@ git config --global user.email "YOUR-PRIVATE-GITHUB-ADDRESS"
 
 Then follow these steps. If one fails, ask your agent to explain the error message.
 
-1. Fork this repo on GitHub, with the "Fork" button. A fork is your own copy. If the repo is
-   private, its owner must first invite you, and you must accept the invitation.
-2. On your fork, press "Code" and copy the address. Then clone it, which copies it to your computer:
+1. Make your own private copy on GitHub. Press "Use this template", and then "Create a new repository".
+   Keep the name `ticket-to-product`, and choose "Private".
+2. In your copy, press "Code" and copy the address. Then clone it, which copies it to your computer:
 
    ```bash
-   git clone ADDRESS-OF-YOUR-FORK
+   git clone ADDRESS-OF-YOUR-COPY
    ```
 
 3. Open a terminal in the new `ticket-to-product` folder, and start the API:
@@ -93,11 +93,15 @@ Then follow these steps. If one fails, ask your agent to explain the error messa
    message "There are no items yet". Add one item to confirm that everything works.
 6. Open <http://127.0.0.1:8000/docs>. This page lets you call the API directly, without the web app.
 
-Push your work to your own fork at the end of each day. This repo does not accept learners' work, so
+Push your work to your own copy at the end of each day. This repo does not accept learners' work, so
 never open a pull request here.
 
-**Who can see your notes?** A fork of a private repo is private. A fork of a public repo is public,
-and you cannot change that. Never write passwords, keys, or private facts about people in it.
+**Who can see your work?** In a private copy, only you and the people you invite can see it. If you have a
+mentor, invite them in your copy's settings, under "Collaborators".
+
+You can use the "Fork" button if you want to work in public. Everyone can then see your notes, prompts,
+and branches, and you cannot make a fork private later. In both cases, never write passwords, keys, or
+private facts about people in your notes.
 
 ## Your first day
 
@@ -130,7 +134,7 @@ You can use a different provider for each one.
 5. **Explain.** Answer the teacher's questions with other tools closed.
 6. **Improve.** Decide whether a new rule or check would prevent a mistake you saw.
 
-Then finish your note and commit it. Open a pull request inside your own fork, read it, and merge the
+Then finish your note and commit it. Open a pull request inside your own copy, read it, and merge the
 branch into `main`. Some tickets name other branches, and then you follow the ticket. [progress/README.md](progress/README.md) says what to write, and
 where. To see where you are, run `uv run scripts/check.py`.
 
@@ -148,4 +152,4 @@ AI. If you have a mentor, give them [MENTOR.md](MENTOR.md).
 
 This course uses the [GNU Affero General Public License, version 3](LICENSE). You may use it, change it,
 and share it. If you share a changed copy, or let people use one online, you must offer them its source
-code under the same licence. Your public fork does that when your live app links to it.
+code under the same licence. Level 8 explains how to do that for your live app.

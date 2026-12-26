@@ -48,8 +48,9 @@ Acceptance criteria:
 - You break the code in three ways, and the command fails each time.
 - Each failure message says what is wrong and where.
 - `app/AGENTS.md` tells the agent to run the command before it says the work is finished.
-- A GitHub Action in your fork also runs the command on each pull request. The agent cannot skip it.
-  You see it stop one bad change. A new fork may need Actions turned on first, in its "Actions" tab.
+- A GitHub Action in your copy also runs the command on each pull request. The agent cannot skip it.
+  You see it stop one bad change. A fork may need Actions turned on first, in its "Actions" tab. A
+  private copy has a monthly limit of free minutes.
 
 Questions:
 

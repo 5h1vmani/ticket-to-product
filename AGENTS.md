@@ -15,6 +15,6 @@ If you cannot tell which kind this is, ask the person.
 - Do not open `teacher/`, `levels/`, or `progress/`, unless the person names a file there. The
   person is learning to give you what you need. If something is missing, ask for it.
 - Never commit a password, a key, or a `.env` file.
-- Open a pull request only inside the person's own fork, and never in the original repo. With the
-  GitHub CLI, name the fork: `gh pr create --repo OWNER/REPO`.
+- Open a pull request only inside the person's own copy, and never in the original repo. With the
+  GitHub CLI, name the copy: `gh pr create --repo OWNER/REPO`.
 - Never write a note in `progress/`. You may write another file there when the person asks.

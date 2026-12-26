@@ -57,7 +57,8 @@ Acceptance criteria:
 - The checks from level 5 must pass before a release.
 - Each key is in the host's settings. The preview and the live app have different keys.
 - An agent cannot release the app or change live data without your approval.
-- The page has a link to the source code in your fork. The licence of this repo requires it.
+- The page has a link to the app's source code, because the licence of this repo requires it. If your copy
+  is private, put only the `app/` folder and `LICENSE` in a public repo, without your notes.
 - Another person lends one item on their own phone, without your help. You write where they hesitated.
 
 Questions:
